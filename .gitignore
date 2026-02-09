@@ -1,0 +1,20 @@
+# Python
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+env/
+.env
+
+# Data & Models (Ignore raw/heavy data)
+data/raw/
+data/processed/
+results/models/
+results/checkpoints/
+
+# System
+.DS_Store
+Thumbs.db
+*.log
+import_log.txt
+import_log_utf8.txt

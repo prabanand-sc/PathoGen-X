@@ -1,0 +1,31 @@
+// PathoGen-X tri-modal architecture
+digraph PathoGenX_Architecture {
+	dpi=300 rankdir=LR size="10,5"
+	node [fontname=Arial shape=box style=filled]
+	I1 [label="WSI Patches
+(B, N, 1024)" fillcolor="#aec7e8"]
+	I2 [label="MRI Volume
+(B, 512)" fillcolor="#c5b0d5"]
+	I3 [label="mRNA-Seq
+(B, 2000)" fillcolor="#98df8a"]
+	E1 [label="Pathology Encoder
+(Gated Attention)" fillcolor="#1f77b4" fontcolor=white]
+	E2 [label="Radiology Encoder
+(MLP Projection)" fillcolor="#9467bd" fontcolor=white]
+	E3 [label="Genomics Encoder
+(SNN)" fillcolor="#2ca02c" fontcolor=white]
+	LMF [label="Low-Rank Multimodal Fusion (LMF)
+[Element-wise Product]" fillcolor="#ff7f0e" fontweight=bold shape=diamond]
+	Head [label="Cox Survival Head
+(MLP)" fillcolor="#d62728" fontcolor=white]
+	Out [label="Log-Hazard Ratio
+(Risk Score)" fillcolor="#ffbb78" shape=ellipse]
+	I1 -> E1
+	I2 -> E2
+	I3 -> E3
+	E1 -> LMF
+	E2 -> LMF
+	E3 -> LMF
+	LMF -> Head
+	Head -> Out
+}
